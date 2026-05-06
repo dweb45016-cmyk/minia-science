@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>منصة كلية العلوم | SciHub</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen" class="login-screen active">
+  <div class="login-bg">
+    <div class="particles" id="particles"></div>
+    <div class="login-glow"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fas fa-atom"></i></div>
+      <h1 class="login-title" data-ar="منصة كلية العلوم" data-en="SciHub Platform">منصة كلية العلوم</h1>
+      <p class="login-sub" data-ar="بوابتك للمعرفة العلمية" data-en="Your gateway to scientific knowledge">بوابتك للمعرفة العلمية</p>
+    </div>
+    <div class="login-form">
+      <div class="user-preview" id="userPreview" style="display:none">
+        <img id="userAvatar" src="" alt="avatar" class="user-avatar-lg"/>
+        <span id="userName" class="user-name-display"></span>
+      </div>
+      <button class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="width:22px"/>
+        <span data-ar="تسجيل الدخول بـ Google" data-en="Sign in with Google">تسجيل الدخول بـ Google</span>
+      </button>
+      <button class="demo-btn" onclick="loginDemo()">
+        <i class="fas fa-flask"></i>
+        <span data-ar="دخول تجريبي" data-en="Demo Login">دخول تجريبي</span>
+      </button>
+    </div>
+    <div class="lang-toggle-login">
+      <button onclick="toggleLang()" class="lang-btn-sm">🌐 EN / ع</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="mainApp" class="main-app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fas fa-atom"></i></div>
+        <span class="brand-name" data-ar="SciHub" data-en="SciHub">SciHub</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="user-info-sidebar">
+      <img id="sidebarAvatar" src="https://ui-avatars.com/api/?name=Student&background=6c63ff&color=fff" class="sidebar-avatar"/>
+      <div>
+        <div id="sidebarName" class="sidebar-user-name">طالب</div>
+        <div class="sidebar-level"><i class="fas fa-star"></i> <span id="sidebarLevel">مستوى 1</span></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title" data-ar="القائمة الرئيسية" data-en="Main Menu">القائمة الرئيسية</div>
+      <a href="#" class="nav-item active" data-page="home" onclick="navigate('home', this)">
+        <i class="fas fa-home"></i><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
+      </a>
+      <a href="#" class="nav-item" data-page="departments" onclick="navigate('departments', this)">
+        <i class="fas fa-building-columns"></i><span data-ar="الأقسام" data-en="Departments">الأقسام</span>
+      </a>
+      <a href="#" class="nav-item" data-page="files" onclick="navigate('files', this)">
+        <i class="fas fa-folder-open"></i><span data-ar="الملفات المشتركة" data-en="Shared Files">الملفات المشتركة</span>
+      </a>
+      <a href="#" class="nav-item" data-page="quizzes" onclick="navigate('quizzes', this)">
+        <i class="fas fa-clipboard-question"></i><span data-ar="الاختبارات" data-en="Quizzes">الاختبارات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="videos" onclick="navigate('videos', this)">
+        <i class="fab fa-youtube"></i><span data-ar="الفيديوهات" data-en="Videos">الفيديوهات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="courses" onclick="navigate('courses', this)">
+        <i class="fas fa-graduation-cap"></i><span data-ar="الكورسات" data-en="Courses">الكورسات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="leaderboard" onclick="navigate('leaderboard', this)">
+        <i class="fas fa-trophy"></i><span data-ar="المتصدرين" data-en="Leaderboard">المتصدرين</span>
+      </a>
+      <a href="#" class="nav-item" data-page="ai" onclick="navigate('ai', this)">
+        <i class="fas fa-robot"></i><span data-ar="مساعد الذكاء الاصطناعي" data-en="AI Assistant">مساعد الذكاء الاصطناعي</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="theme-toggle-btn" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span data-ar="الوضع الليلي" data-en="Dark Mode">الوضع الليلي</span>
+      </button>
+      <button class="lang-toggle-btn" onclick="toggleLang()">
+        <i class="fas fa-globe"></i>
+        <span id="langText">English</span>
+      </button>
+      <button class="logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="content-wrapper" id="contentWrapper">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="page-breadcrumb" id="pageBreadcrumb" data-ar="الرئيسية" data-en="Home">الرئيسية</div>
+      </div>
+      <div class="topbar-right">
+        <div class="points-badge"><i class="fas fa-coins"></i> <span id="topPoints">0</span> نقطة</div>
+        <div class="notif-btn" onclick="showNotif()"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        <img id="topAvatar" src="https://ui-avatars.com/api/?name=S&background=6c63ff&color=fff" class="top-avatar" onclick="navigate('profile', null)"/>
+      </div>
+    </header>
+
+    <!-- PAGES CONTAINER -->
+    <main class="pages-container">
+
+      <!-- ===== HOME PAGE ===== -->
+      <section id="page-home" class="page active">
+        <div class="hero-section">
+          <div class="hero-content">
+            <h2 class="hero-title" data-ar="مرحباً بك في منصة العلوم 🔬" data-en="Welcome to SciHub 🔬">مرحباً بك في منصة العلوم 🔬</h2>
+            <p class="hero-sub" data-ar="تعلّم، شارك، وتحدَّ نفسك مع زملائك" data-en="Learn, share, and challenge yourself with peers">تعلّم، شارك، وتحدَّ نفسك مع زملائك</p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="navigate('departments', null)"><i class="fas fa-building-columns"></i> <span data-ar="استعرض الأقسام" data-en="Browse Departments">استعرض الأقسام</span></button>
+              <button class="btn-secondary" onclick="navigate('ai', null)"><i class="fas fa-robot"></i> <span data-ar="اسأل الذكاء الاصطناعي" data-en="Ask AI">اسأل الذكاء الاصطناعي</span></button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="atom-animation">
+              <div class="nucleus"><i class="fas fa-atom"></i></div>
+              <div class="orbit orbit1"><div class="electron"></div></div>
+              <div class="orbit orbit2"><div class="electron"></div></div>
+              <div class="orbit orbit3"><div class="electron"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+          <div class="stat-card" style="--c:#6c63ff">
+            <i class="fas fa-users"></i>
+            <div class="stat-num" id="statStudents">1,247</div>
+            <div class="stat-label" data-ar="طالب مسجل" data-en="Registered Students">طالب مسجل</div>
+          </div>
+          <div class="stat-card" style="--c:#00c9a7">
+            <i class="fas fa-file-alt"></i>
+            <div class="stat-num" id="statFiles">385</div>
+            <div class="stat-label" data-ar="ملف مشترك" data-en="Shared Files">ملف مشترك</div>
+          </div>
+          <div class="stat-card" style="--c:#f9a825">
+            <i class="fas fa-clipboard-question"></i>
+            <div class="stat-num">42</div>
+            <div class="stat-label" data-ar="اختبار متاح" data-en="Available Quizzes">اختبار متاح</div>
+          </div>
+          <div class="stat-card" style="--c:#e91e63">
+            <i class="fas fa-trophy"></i>
+            <div class="stat-num" id="statPoints">0</div>
+            <div class="stat-label" data-ar="نقاطك" data-en="Your Points">نقاطك</div>
+          </div>
+        </div>
+
+        <!-- LEVEL PROGRESS -->
+        <div class="level-card">
+          <div class="level-header">
+            <span><i class="fas fa-star"></i> <span data-ar="مستواك الحالي" data-en="Your Level">مستواك الحالي</span>: <strong id="levelName">مبتدئ</strong></span>
+            <span id="levelPoints">0 / 100 نقطة</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="levelBar" style="width:0%"></div></div>
+          <div class="level-badges">
+            <div class="badge-item active"><i class="fas fa-seedling"></i> مبتدئ</div>
+            <div class="badge-item"><i class="fas fa-flask"></i> باحث</div>
+            <div class="badge-item"><i class="fas fa-microscope"></i> عالم</div>
+            <div class="badge-item"><i class="fas fa-atom"></i> أستاذ</div>
+          </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <h3 class="section-title" data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h3>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="navigate('files', null)"><i class="fas fa-upload"></i><span data-ar="رفع ملف" data-en="Upload File">رفع ملف</span></div>
+          <div class="quick-card" onclick="openCamera()"><i class="fas fa-camera"></i><span data-ar="تصوير" data-en="Camera">تصوير</span></div>
+          <div class="quick-card" onclick="navigate('quizzes', null)"><i class="fas fa-pen"></i><span data-ar="اختبر نفسك" data-en="Take Quiz">اختبر نفسك</span></div>
+          <div class="quick-card" onclick="navigate('ai', null)"><i class="fas fa-robot"></i><span data-ar="اسأل AI" data-en="Ask AI">اسأل AI</span></div>
+          <div class="quick-card" onclick="navigate('courses', null)"><i class="fas fa-play-circle"></i><span data-ar="الكورسات" data-en="Courses">الكورسات</span></div>
+          <div class="quick-card" onclick="navigate('leaderboard', null)"><i class="fas fa-trophy"></i><span data-ar="المتصدرين" data-en="Leaderboard">المتصدرين</span></div>
+        </div>
+      </section>
+
+      <!-- ===== DEPARTMENTS PAGE ===== -->
+      <section id="page-departments" class="page">
+        <h2 class="section-title-lg" data-ar="🏛️ أقسام كلية العلوم" data-en="🏛️ Science Departments">🏛️ أقسام كلية العلوم</h2>
+        <div class="dept-grid" id="deptGrid"></div>
+      </section>
+
+      <!-- ===== DEPARTMENT DETAIL PAGE ===== -->
+      <section id="page-dept-detail" class="page">
+        <button class="back-btn" onclick="navigate('departments', null)"><i class="fas fa-arrow-right"></i> <span data-ar="رجوع" data-en="Back">رجوع</span></button>
+        <div id="deptDetailContent"></div>
+      </section>
+
+      <!-- ===== FILES PAGE ===== -->
+      <section id="page-files" class="page">
+        <div class="page-header">
+          <h2 data-ar="📁 الملفات المشتركة" data-en="📁 Shared Files">📁 الملفات المشتركة</h2>
+          <button class="btn-primary" onclick="triggerFileUpload('general')"><i class="fas fa-upload"></i> <span data-ar="رفع ملف" data-en="Upload File">رفع ملف</span></button>
+        </div>
+        <input type="file" id="fileUploadInput" style="display:none" multiple onchange="handleFileUpload(event,'general')"/>
+        <div class="filter-row">
+          <select class="filter-select" id="fileFilterDept" onchange="filterFiles()">
+            <option value="all" data-ar="كل الأقسام" data-en="All Departments">كل الأقسام</option>
+          </select>
+          <input type="text" class="filter-search" id="fileSearch" placeholder="ابحث عن ملف..." oninput="filterFiles()"/>
+        </div>
+        <div class="files-grid" id="filesGrid"></div>
+      </section>
+
+      <!-- ===== QUIZZES PAGE ===== -->
+      <section id="page-quizzes" class="page">
+        <h2 class="section-title-lg" data-ar="📝 الاختبارات" data-en="📝 Quizzes">📝 الاختبارات</h2>
+        <div id="quizList" class="quiz-list"></div>
+        <div id="quizRunner" class="quiz-runner hidden"></div>
+      </section>
+
+      <!-- ===== VIDEOS PAGE ===== -->
+      <section id="page-videos" class="page">
+        <h2 class="section-title-lg" data-ar="🎥 فيديوهات شرح المواد" data-en="🎥 Educational Videos">🎥 فيديوهات شرح المواد</h2>
+        <div class="video-tabs" id="videoTabs"></div>
+        <div class="videos-grid" id="videosGrid"></div>
+      </section>
+
+      <!-- ===== COURSES PAGE ===== -->
+      <section id="page-courses" class="page">
+        <h2 class="section-title-lg" data-ar="🎓 الكورسات التعليمية" data-en="🎓 Educational Courses">🎓 الكورسات التعليمية</h2>
+        <div class="course-tabs">
+          <button class="course-tab active" onclick="filterCourses('programming', this)" data-ar="برمجة" data-en="Programming">برمجة</button>
+          <button class="course-tab" onclick="filterCourses('english', this)" data-ar="إنجليزي" data-en="English">إنجليزي</button>
+          <button class="course-tab" onclick="filterCourses('science', this)" data-ar="علوم" data-en="Science">علوم</button>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </section>
+
+      <!-- ===== LEADERBOARD PAGE ===== -->
+      <section id="page-leaderboard" class="page">
+        <h2 class="section-title-lg" data-ar="🏆 لوحة المتصدرين" data-en="🏆 Leaderboard">🏆 لوحة المتصدرين</h2>
+        <div class="challenges-section">
+          <h3 data-ar="🎯 التحديات النشطة" data-en="🎯 Active Challenges">🎯 التحديات النشطة</h3>
+          <div class="challenges-grid" id="challengesGrid"></div>
+        </div>
+        <div class="leaderboard-table" id="leaderboardTable"></div>
+      </section>
+
+      <!-- ===== AI CHAT PAGE ===== -->
+      <section id="page-ai" class="page">
+        <div class="ai-chat-container">
+          <div class="ai-header">
+            <div class="ai-avatar-wrap"><i class="fas fa-robot"></i></div>
+            <div>
+              <h2 data-ar="مساعد الذكاء الاصطناعي" data-en="AI Assistant">مساعد الذكاء الاصطناعي</h2>
+              <p data-ar="اسألني عن أي مادة علمية" data-en="Ask me about any science subject">اسألني عن أي مادة علمية</p>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg ai-msg">
+              <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+              <div class="msg-content">مرحباً! أنا مساعدك الذكي لكلية العلوم. كيف يمكنني مساعدتك اليوم؟ 🔬</div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-tools">
+              <button class="chat-tool-btn" onclick="triggerFileUpload('ai')" title="رفع ملف"><i class="fas fa-paperclip"></i></button>
+              <button class="chat-tool-btn" onclick="openCameraAI()" title="تصوير"><i class="fas fa-camera"></i></button>
+              <button class="chat-tool-btn" onclick="toggleAILang()" title="تغيير اللغة"><i class="fas fa-globe"></i></button>
+            </div>
+            <input type="text" id="chatInput" class="chat-input" data-ar-placeholder="اسأل عن أي مادة علمية..." data-en-placeholder="Ask about any science subject..." placeholder="اسأل عن أي مادة علمية..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+            <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+          <input type="file" id="aiFileInput" style="display:none" onchange="handleAIFile(event)"/>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Camera Modal -->
+<div class="modal-overlay" id="cameraModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 data-ar="📸 التصوير" data-en="📸 Camera">📸 التصوير</h3>
+      <button onclick="closeCamera()"><i class="fas fa-times"></i></button>
+    </div>
+    <video id="cameraStream" autoplay playsinline style="width:100%;border-radius:12px;max-height:320px;"></video>
+    <canvas id="cameraCanvas" style="display:none"></canvas>
+    <div id="capturedImg" style="display:none;margin-top:12px;"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="captureBtn" onclick="capturePhoto()"><i class="fas fa-camera"></i> التقاط</button>
+      <button class="btn-secondary" onclick="closeCamera()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Upload Success Modal -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-box">
+    <div class="upload-success-icon"><i class="fas fa-check-circle"></i></div>
+    <h3 data-ar="تم الرفع بنجاح!" data-en="Upload Successful!">تم الرفع بنجاح!</h3>
+    <p id="uploadFileName"></p>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeUploadModal()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
